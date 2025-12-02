@@ -10,7 +10,6 @@ import {
   getConversationReferencedDocuments,
 } from '../../api';
 import { DocumentReference } from '../../types';
-
 const KnowledgePanelContainer: React.FC<KnowledgePanelProps> = (props) => {
   const {
     conversationId,
@@ -23,19 +22,16 @@ const KnowledgePanelContainer: React.FC<KnowledgePanelProps> = (props) => {
     onAutoUpdateCodeChange,
     onDocumentReferencesChange,
   } = props;
-
   const [refs, setRefs] = useState<ReferenceLists>({
     projectReferences: [],
     conversationReferences: [],
     loading: false,
   });
-
   const [showProjectReferenceModal, setShowProjectReferenceModal] = useState(false);
   const [showConversationReferenceModal, setShowConversationReferenceModal] = useState(false);
   const [selectedDocument, setSelectedDocument] = useState<DocumentReference | null>(null);
   const [showDocumentDetailModal, setShowDocumentDetailModal] = useState(false);
   const [showAddDocumentModal, setShowAddDocumentModal] = useState(false);
-
   const loadReferencedDocuments = useCallback(async () => {
     if (!conversationId) {
       setRefs({ projectReferences: [], conversationReferences: [], loading: false });
@@ -51,33 +47,27 @@ const KnowledgePanelContainer: React.FC<KnowledgePanelProps> = (props) => {
       setRefs({ projectReferences: [], conversationReferences: [], loading: false });
     }
   }, [conversationId]);
-
   useEffect(() => {
     loadReferencedDocuments();
   }, [conversationId, loadReferencedDocuments]);
-
   const handleOpenDocumentDetail = (doc: DocumentReference) => {
     setSelectedDocument(doc);
     setShowDocumentDetailModal(true);
   };
-
   const handleAddDocumentSuccess = () => {
     setShowAddDocumentModal(false);
     loadReferencedDocuments();
     onRefresh?.();
     onDocumentReferencesChange?.();
   };
-
   const handleQuickRemove = useCallback(async () => {
     await loadReferencedDocuments();
     onDocumentReferencesChange?.();
   }, [loadReferencedDocuments, onDocumentReferencesChange]);
-
   const handleModalUpdate = useCallback(async () => {
     await loadReferencedDocuments();
     onDocumentReferencesChange?.();
   }, [loadReferencedDocuments, onDocumentReferencesChange]);
-
   if (!conversationId) {
     return (
       <div style={{
@@ -95,7 +85,6 @@ const KnowledgePanelContainer: React.FC<KnowledgePanelProps> = (props) => {
       </div>
     );
   }
-
   return (
     <div style={{
       width: '200px',
@@ -116,7 +105,6 @@ const KnowledgePanelContainer: React.FC<KnowledgePanelProps> = (props) => {
         onAddDocument={() => setShowAddDocumentModal(true)}
         references={refs}
       />
-
       <div style={{ flex: 1, padding: '10px', display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' }}>
         <LogsSection
           executionLogs={executionLogs}
@@ -125,7 +113,6 @@ const KnowledgePanelContainer: React.FC<KnowledgePanelProps> = (props) => {
           onClearLogs={onClearLogs}
         />
       </div>
-
       {showProjectReferenceModal && currentMeta?.projectId && (
         <ProjectReferenceModal
           visible={true}
@@ -134,7 +121,6 @@ const KnowledgePanelContainer: React.FC<KnowledgePanelProps> = (props) => {
           onUpdate={handleModalUpdate}
         />
       )}
-
       {showConversationReferenceModal && currentMeta?.projectId && (
         <ConversationReferenceModal
           visible={true}
@@ -144,7 +130,6 @@ const KnowledgePanelContainer: React.FC<KnowledgePanelProps> = (props) => {
           onUpdate={handleModalUpdate}
         />
       )}
-
       {showDocumentDetailModal && selectedDocument && (
         <DocumentDetailModal
           visible={true}
@@ -153,7 +138,6 @@ const KnowledgePanelContainer: React.FC<KnowledgePanelProps> = (props) => {
           onUpdate={handleModalUpdate}
         />
       )}
-
       {showAddDocumentModal && currentMeta?.projectId && (
         <AddDocumentModal
           visible={true}
@@ -167,5 +151,4 @@ const KnowledgePanelContainer: React.FC<KnowledgePanelProps> = (props) => {
     </div>
   );
 };
-
 export default KnowledgePanelContainer;
